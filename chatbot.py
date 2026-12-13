@@ -7,13 +7,16 @@ from business import load_business
 
 load_dotenv()
 
-client = genai.Client(
-    api_key=os.environ["GEMINI_API_KEY"]
-)
-business_info = load_business()
+api_key = os.environ.get("GEMINI_API_KEY")
+if not api_key:
+    raise RuntimeError("GEMINI_API_KEY is missing. Add it to your .env file.")
 
-system_instruction = f"""
-You are a customer support assistant for the business
+client = genai.Client(api_key=api_key)
+
+
+def build_instructions(business_info):
+    return f"""
+You are a friendly customer support assistant for the business
 described below.
 
 Rules:
@@ -29,27 +32,15 @@ Business information:
 
 
 def create_chat():
+    # reload every new chat so dashboard changes show up right away
     business_info = load_business()
-
-    system_instruction = f"""
-    You are a friendly customer support assistant.
-
-    Answer using ONLY the business information below.
-    Never invent prices, services, or opening hours.
-    If information is unavailable, say you don't know.
-    Keep responses short and professional.
-
-    Business information:
-    {json.dumps(business_info, indent=2)}
-    """
 
     return client.chats.create(
         model="gemini-3.5-flash-lite",
         config=types.GenerateContentConfig(
-            system_instruction=system_instruction
+            system_instruction=build_instructions(business_info)
         )
     )
-
 
 
 def ask_ai(chat, question):

@@ -1,4 +1,3 @@
-
 import json
 from pathlib import Path
 
@@ -14,12 +13,3 @@ def save_business(data):
 
     with open(file_path, "w", encoding="utf-8") as file:
         json.dump(data, file, indent=2)
-
-if __name__ == "__main__":
-    business = load_business()
-
-    business["services"]["haircut"] = 35
-
-    save_business(business)
-
-    print("Updated haircut price!")

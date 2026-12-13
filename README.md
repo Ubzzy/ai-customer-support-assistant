@@ -1,92 +1,49 @@
-https://ai-support.streamlit.app/
+# Fresh Cuts AI Assistant
 
-# AI Customer Support Assistant
+A customer support chatbot for a small barbershop. Customers can ask about prices, hours and location, and the bot answers using only the shop's own info, so it won't make up a price or an hour. If it doesn't know something, it says so.
 
-An AI-powered customer support chatbot built using Python, Google Gemini, and Streamlit.
+I built it to see how a small business could handle the everyday questions without someone answering the phone all day.
 
-The application answers customer questions using business-specific information, maintains conversation context, and provides an interactive web interface.
+Live demo: https://ai-support.streamlit.app/
 
-## Features
+## What it does
 
-- AI-powered customer support using Google Gemini
-- Business-specific responses based on JSON data
-- Conversation history and contextual follow-up questions
-- Separate chat sessions for individual visitors
-- Interactive web interface built with Streamlit
-- Configurable business information, including services, prices, and opening hours
+- Chat page built with Streamlit, with a button to start a new conversation
+- Owner dashboard where the shop owner can update prices, hours and location without touching any code
+- All the shop's details live in business.json, so the same bot can be set up for a different business
+- Uses the Google Gemini API, with instructions that keep every answer tied to the business info
+- Messages are capped at 500 characters, and if the API call fails the user gets a friendly message instead of an error
 
-## Tech Stack
+## Built with
 
-- **Python** — Backend application logic
-- **Google Gemini API** — AI-generated responses
-- **Streamlit** — Web interface
-- **JSON** — Business information storage
-- **Git & GitHub** — Version control
+Python, Streamlit, Google Gemini API (google-genai), python-dotenv
 
-## Getting Started
+## Running it locally
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/ai-customer-support-assistant.git
+```
+git clone https://github.com/Ubzzy/ai-customer-support-assistant.git
 cd ai-customer-support-assistant
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
-### 2. Install dependencies
+Add a `.env` file with your Gemini key:
 
-Install [uv](https://docs.astral.sh/uv/) if necessary, then run:
-
-```bash
-uv venv
-uv pip install --python .venv google-genai python-dotenv streamlit
+```
+GEMINI_API_KEY=your_key_here
 ```
 
-### 3. Configure your API key
+Then start whichever part you want:
 
-Create a `.env` file in the project directory:
-
-```env
-GEMINI_API_KEY=your_api_key_here
+```
+streamlit run web.py          # customer chat
+streamlit run dashboard.py    # owner dashboard
+python main.py                # chat in the terminal
 ```
 
-Get your API key from [Google AI Studio](https://aistudio.google.com/api-keys).
+## What I want to add next
 
-### 4. Run the application
-
-```bash
-uv run --no-project --python .venv -m streamlit run web.py
-```
-
-The application will open in your browser.
-
-## Project Structure
-
-```text
-ai-customer-support-assistant/
-├── main.py          # Terminal interface
-├── web.py           # Streamlit web interface
-├── chatbot.py       # Gemini API integration
-├── business.py      # Business data loader
-├── business.json    # Business information
-├── .gitignore
-└── README.md
-```
-
-## Current Limitations
-
-- Business information must be updated manually in JSON.
-- Conversations are stored temporarily in browser session state.
-- AI-generated answers should be verified before use in production.
-- Authentication and persistent storage are not yet implemented.
-
-## Planned Improvements
-
-- Business owner dashboard
-- Document uploads and retrieval-augmented generation (RAG)
-- Persistent database storage
-- Automated testing
-- Cloud deployment
-
-## Project Status
-
-**In active development** — Functional prototype.
+- Upload documents (like a services menu) and have the bot answer from them
+- Store conversations and business info in a database instead of a JSON file
+- Automated tests
