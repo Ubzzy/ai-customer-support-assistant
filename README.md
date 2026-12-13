@@ -1,5 +1,7 @@
 # Fresh Cuts AI Assistant
 
+![Chat page answering questions about hours and prices](screenshot.jpg)
+
 A customer support chatbot for a small barbershop. Customers can ask about prices, hours and location, and the bot answers using only the shop's own info, so it won't make up a price or an hour. If it doesn't know something, it says so.
 
 I built it to see how a small business could handle the everyday questions without someone answering the phone all day.
