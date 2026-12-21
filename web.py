@@ -1,6 +1,19 @@
 
 import streamlit as st
 from chatbot import create_chat, ask_ai
+import streamlit.components.v1 as components
+
+# Visit alert: ping delawala.net once per visitor session so Ubaid hears about the visit.
+if "visit_pinged" not in st.session_state:
+    st.session_state.visit_pinged = True
+    components.html(
+        """<script>(function(){try{var r="";try{r=window.top.document.referrer}catch(e){}
+var d=JSON.stringify({site:"AI support assistant",page:"/",ref:r,me:false});
+var u="https://delawala.net/api/visit";
+if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}))))
+{fetch(u,{method:"POST",body:d,mode:"no-cors",keepalive:true})}}catch(e){}})();</script>""",
+        height=0,
+    )
 
 st.title("Fresh Cuts AI Assistant")
 st.caption("Ask us about our services, prices, and hours.")
